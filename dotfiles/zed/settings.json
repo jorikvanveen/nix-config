@@ -221,7 +221,11 @@
         "openrouter.ai",
         "registry.npmjs.org",
         "ui.shadcn.com",
-        "*.githubusercontent.com"
+        "*.githubusercontent.com",
+        "crates.io",
+        "aka.ms",
+        "*.microsoft.com",
+        "*.vsassets.io"
       ]
     },
     "tool_permissions": {
@@ -294,7 +298,7 @@
       "effort": "max",
       "enable_thinking": true,
       "provider": "opencode",
-      "model": "go/glm-5.3"
+      "model": "go/deepseek-v4.1-flash"
     },
     "model_parameters": []
   },

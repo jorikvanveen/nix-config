@@ -12,7 +12,7 @@
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
     # Master build is broken as of 03 June 2026
-    stylix.url = "github:nix-community/stylix/pull/2337/head";
+    stylix.url = "github:nix-community/stylix";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
 
     zen_flake.url = "github:0xc000022070/zen-browser-flake";
