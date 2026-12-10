@@ -123,7 +123,7 @@
     "opencode-v2": {
       "default_config_options": {
         "effort": "max",
-        "model": "opencode-go/deepseek-v4.1-flash"
+        "model": "opencode-go/glm-5.3"
       },
       "favorite_config_option_values": {
         "model": [
@@ -298,7 +298,7 @@
       "effort": "max",
       "enable_thinking": true,
       "provider": "opencode",
-      "model": "go/deepseek-v4.1-flash"
+      "model": "go/glm-5.3"
     },
     "model_parameters": []
   },
