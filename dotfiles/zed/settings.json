@@ -123,7 +123,7 @@
     "opencode-v2": {
       "default_config_options": {
         "effort": "max",
-        "model": "opencode-go/glm-5.3"
+        "model": "opencode/deepseek-v4.1-flash-free"
       },
       "favorite_config_option_values": {
         "model": [
@@ -137,7 +137,9 @@
     },
     "codex-acp": {
       "default_config_options": {
-        "fast-mode": false
+        "reasoning_effort": "xhigh",
+        "model": "gpt-6.3-astra",
+        "fast-mode": "off"
       },
       "type": "registry"
     }
@@ -298,7 +300,7 @@
       "effort": "max",
       "enable_thinking": true,
       "provider": "opencode",
-      "model": "go/glm-5.3"
+      "model": "go/deepseek-v4.1-flash"
     },
     "model_parameters": []
   },

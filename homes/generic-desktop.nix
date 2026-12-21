@@ -25,5 +25,6 @@
   home.packages = [
     pkgs.easyeffects
     pkgs.yt-dlp
+    pkgs.t3code
   ];
 }
