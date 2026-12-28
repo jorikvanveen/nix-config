@@ -3,7 +3,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, homedir, ... }:
 {
   imports =
     [
@@ -42,6 +42,21 @@
   networking.hostName = "nixos-pc"; # Define your hostname.
   networking.firewall.enable = true;
   #networking.interfaces.enp34s0.wakeOnLan.enable = true;
+
+  networking.wg-quick.interfaces.homelab3 = {
+    autostart = true;
+    privateKeyFile = "${homedir}/.config/wireguard/wg.key";
+    address = [ "10.66.66.2/32" ];
+    dns = [ "10.66.66.1" ];
+    peers = [
+      {
+        publicKey = "kI1r0BbsCCsDFiGF4YVlT2mmh+DJ0Jy9AA/kOR6hJE0=";
+        endpoint = "77.163.185.179:51820";
+        allowedIPs = [ "10.66.66.0/24" ];
+        persistentKeepalive = 25;
+      }
+    ];
+  };
 
   musnix.enable = false;
 

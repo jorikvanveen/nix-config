@@ -73,7 +73,6 @@ in {
     pkgs.ungoogled-chromium
 
     pkgs.monero-gui
-    pkgs.electrum
     
     desktop-file-query
 
