@@ -41,6 +41,7 @@
 
   networking.hostName = "nixos-pc"; # Define your hostname.
   networking.firewall.enable = true;
+  networking.firewall.interfaces."homelab3".allowedTCPPorts = [ 3773 ]; # T3 Code
   #networking.interfaces.enp34s0.wakeOnLan.enable = true;
 
   networking.wg-quick.interfaces.homelab3 = {
@@ -78,6 +79,14 @@
     extra-trusted-public-keys = [
       "zed.cachix.org-1:/pHQ6dpMsAZk2DiP4WCL0p9YDNKWj2Q5FL20bNmw1cU="
     ];
+  };
+
+  # Use compressed RAM before either swap area on the busy system SSD.
+  zramSwap = {
+    enable = true;
+    algorithm = "lz4";
+    memoryPercent = 50;
+    priority = 100;
   };
 
   swapDevices = [
