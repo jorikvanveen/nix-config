@@ -15,6 +15,7 @@
       ./modules/sops.nix
       ./modules/network.nix
       ./modules/main-user.nix
+      ./modules/docker.nix
       ./modules/syncthing-laptop.nix
       ./modules/sshfs.nix
       ./modules/niri-nvidia-specialisation.nix
