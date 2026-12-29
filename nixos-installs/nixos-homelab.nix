@@ -80,5 +80,17 @@
   networking.hostName = "nixos-homelab";
   networking.firewall.enable = true;
 
+  # The normal firewall trusts incusbr0 before checking per-interface ports.
+  # Only wg0 may reach T3 remotely. Local t3 pair uses the host's loopback route.
+  networking.nftables.tables.t3code = {
+    family = "inet";
+    content = ''
+      chain input {
+        type filter hook input priority filter - 1; policy accept;
+        iifname != { "wg0", "lo" } ip daddr 10.66.66.1 tcp dport 3773 drop
+      }
+    '';
+  };
+
   system.stateVersion = "24.05";
 }
