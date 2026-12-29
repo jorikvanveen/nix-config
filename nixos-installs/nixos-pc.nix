@@ -41,7 +41,6 @@
 
   networking.hostName = "nixos-pc"; # Define your hostname.
   networking.firewall.enable = true;
-  networking.firewall.interfaces."homelab3".allowedTCPPorts = [ 3773 ]; # T3 Code
   #networking.interfaces.enp34s0.wakeOnLan.enable = true;
 
   networking.wg-quick.interfaces.homelab3 = {

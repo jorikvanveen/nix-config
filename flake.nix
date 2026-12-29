@@ -100,6 +100,7 @@
           // extraSpecialArgs;
           modules = [
             home-manager.nixosModules.home-manager
+            ./nixos-installs/modules/t3-firewall.nix
             {
               nixpkgs.config.permittedInsecurePackages = [
                 "qtwebengine-5.15.19"

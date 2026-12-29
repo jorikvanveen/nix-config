@@ -46,6 +46,12 @@ Syncthing discovery and relays are disabled on the server; configure other
 devices with `tcp://10.66.66.1:22000` as the homelab's address and connect their
 VPN first. Outbound downloads still use the server's normal internet connection.
 
+All hosts built with `makeOsConfig` allow T3 Code on TCP port `3773` through
+WireGuard interfaces with an address in `10.66.66.0/24`. Declare the address in
+`networking.wg-quick.interfaces.<name>.address` or
+`networking.wireguard.interfaces.<name>.ips` to inherit the rule. T3 must also
+listen on the host's VPN address for other peers to connect.
+
 ## Before activation
 
 Every Caddy hostname must have a **proxied** public DNS record in Cloudflare,
