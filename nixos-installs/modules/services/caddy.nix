@@ -1,6 +1,16 @@
 { pkgs, lib, ... }:
 let
   cloudflare = import ../cloudflare-ips.nix;
+  # Match the socket peer, never a forwarded client address from Cloudflare.
+  t3Proxy = vpnAddress: ''
+    @wireguard remote_ip 10.66.66.0/24 127.0.0.0/8 ::1
+    handle @wireguard {
+      reverse_proxy http://${vpnAddress}:3773
+    }
+    handle {
+      respond "Connect to WireGuard to access this service." 403
+    }
+  '';
   publicReverseProxy = upstream: ''
     reverse_proxy ${upstream} {
       import upstream-client-ip
@@ -69,6 +79,10 @@ in
 
       # Private services: allow WireGuard clients and local loopback connections.
       # When changing access, also update the DNS records in ../wireguard.nix.
+      "t3-homelab.jorik-dev.com".extraConfig = t3Proxy "10.66.66.1";
+      "t3-pc.jorik-dev.com".extraConfig = t3Proxy "10.66.66.2";
+      "t3-laptop.jorik-dev.com".extraConfig = t3Proxy "10.66.66.5";
+
       "actual-arthur.jorik-dev.com".extraConfig = ''
         @wireguard client_ip 77.163.185.179 2a02:a443:9963:0::/64
         handle @wireguard {

@@ -23,6 +23,13 @@
     };
   };
 
+  # The homelab itself does not use dnsmasq. Keep its outgoing T3 links local.
+  networking.hosts."10.66.66.1" = [
+    "t3-homelab.jorik-dev.com"
+    "t3-pc.jorik-dev.com"
+    "t3-laptop.jorik-dev.com"
+  ];
+
   # Clients use this resolver so private hostnames travel through the tunnel.
   # Public hostnames retain their normal public DNS records.
   services.dnsmasq = {
@@ -36,6 +43,9 @@
       no-resolv = true;
       server = [ "1.1.1.1" "1.0.0.1" ];
       host-record = [
+        "t3-homelab.jorik-dev.com,10.66.66.1"
+        "t3-pc.jorik-dev.com,10.66.66.1"
+        "t3-laptop.jorik-dev.com,10.66.66.1"
         "lr.jorik-dev.com,10.66.66.1"
         "s4k.jorik-dev.com,10.66.66.1"
         "gonic.jorik-dev.com,10.66.66.1"
@@ -74,6 +84,9 @@
       ];
       # Do not forward AAAA queries for private names to public DNS.
       local = [
+        "/t3-homelab.jorik-dev.com/"
+        "/t3-pc.jorik-dev.com/"
+        "/t3-laptop.jorik-dev.com/"
         "/lr.jorik-dev.com/"
         "/s4k.jorik-dev.com/"
         "/gonic.jorik-dev.com/"

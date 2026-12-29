@@ -52,6 +52,46 @@ WireGuard interfaces with an address in `10.66.66.0/24`. Declare the address in
 `networking.wireguard.interfaces.<name>.ips` to inherit the rule. T3 must also
 listen on the host's VPN address for other peers to connect.
 
+### T3 Code over HTTPS
+
+Use these HTTPS addresses in T3 Code while connected to WireGuard. All three
+resolve to Caddy at `10.66.66.1` through dnsmasq on VPN clients and through
+`/etc/hosts` on the homelab itself. Keep the homelab and the selected T3
+server online.
+
+| Environment | HTTPS address | T3 listener |
+| --- | --- | --- |
+| Homelab | https://t3-homelab.jorik-dev.com | 10.66.66.1:3773 |
+| PC | https://t3-pc.jorik-dev.com | 10.66.66.2:3773 |
+| Laptop | https://t3-laptop.jorik-dev.com | 10.66.66.5:3773 |
+
+Caddy terminates TLS and proxies HTTP and WebSocket upgrades to each T3
+listener. The homelab listener uses its own WireGuard address. The other
+two connections travel through the tunnel. Caddy checks the socket peer
+with `remote_ip` so Cloudflare requests receive 403 regardless of forwarded
+headers. The existing proxied Cloudflare wildcard covers all three names
+for HTTP-01 renewal. Keep `10.66.66.1` in private DNS only.
+
+On desktop, enabling Network access
+under Settings → Sharing & access restarts the app and can bind to all
+interfaces. Keep port 3773 restricted to WireGuard in the firewall.
+For phone access, use Add environment with the host's HTTPS address and
+a fresh pairing code from that host. For agent access, use Linked
+environments on each computer or run `t3 environment link https://t3-pc.jorik-dev.com`
+on the source to link the PC. Generate a fresh code on the destination
+with `t3 pair`. Repeat for each direction you need. Links do not chain.
+
+Verify discovery from a connected client. Each response should identify
+the corresponding machine. If a name still resolves to Cloudflare and
+returns 403, check the VPN DNS settings and clear stale DNS caches.
+
+```bash
+for name in t3-homelab t3-pc t3-laptop; do
+  host -t A "$name.jorik-dev.com" 10.66.66.1
+  curl -fsS "https://$name.jorik-dev.com/.well-known/t3/environment" | jq -r .label
+done
+```
+
 ## Before activation
 
 Every Caddy hostname must have a **proxied** public DNS record in Cloudflare,
